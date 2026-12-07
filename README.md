@@ -1,5 +1,4 @@
 <!-- mcp-name: CSOAI-ORG/proofof-ai-mcp -->
-[![MCP Scorecard: 86/100](https://img.shields.io/badge/proofof.ai-86%2F100-5b21b6)](https://proofof.ai/scorecard/proofof-ai-mcp.html)
 
 # Proofof Ai MCP
 
@@ -145,4 +144,3 @@ pip install mcp
   "image_url": "https://example.com/suspicious-image.jpg"
 }
 ```
-
