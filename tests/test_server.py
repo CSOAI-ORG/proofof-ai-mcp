@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import sys
+import os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import os
 import json
 import pytest
@@ -10,7 +12,7 @@ if os.path.isdir(_shared_auth):
     sys.path.insert(0, _shared_auth)
 
 
-import server
+from proofof_ai_mcp import server
 
 # Bypass shared auth rate limiting for tests
 server.check_access = lambda api_key="": (True, "test", "pro")
@@ -21,12 +23,12 @@ def test_server_module_imports():
 
 
 def test_mcp_object_exists():
-    import server
+    from proofof_ai_mcp import server
     assert hasattr(server, "mcp")
 
 
 def test_tools_registered():
-    import server
+    from proofof_ai_mcp import server
     expected = [
         "verify_text_origin",
         "detect_deepfake_image",
@@ -41,13 +43,13 @@ def test_tools_registered():
 
 
 def test_main_function():
-    import server
+    from proofof_ai_mcp import server
     assert hasattr(server, "main")
     assert callable(server.main)
 
 
 def test_verify_text_origin():
-    import server
+    from proofof_ai_mcp import server
     result = server.verify_text_origin(
         text="The quick brown fox jumps over the lazy dog. "
         "This sentence contains enough words for a reliable analysis. "
@@ -63,28 +65,28 @@ def test_verify_text_origin():
 
 
 def test_verify_text_origin_too_short():
-    import server
+    from proofof_ai_mcp import server
     result = server.verify_text_origin(text="Short text.")
     assert isinstance(result, dict)
     assert "error" in result
 
 
 def test_detect_deepfake_no_input():
-    import server
+    from proofof_ai_mcp import server
     result = server.detect_deepfake_image()
     assert isinstance(result, dict)
     assert "error" in result
 
 
 def test_detect_deepfake_invalid_base64():
-    import server
+    from proofof_ai_mcp import server
     result = server.detect_deepfake_image(image_base64="not-valid-base64!!")
     assert isinstance(result, dict)
     assert "error" in result
 
 
 def test_generate_content_certificate():
-    import server
+    from proofof_ai_mcp import server
     result = server.generate_content_certificate(
         content="Test content for certification",
         content_type="text",
@@ -94,21 +96,21 @@ def test_generate_content_certificate():
 
 
 def test_verify_certificate_not_found():
-    import server
+    from proofof_ai_mcp import server
     result = server.verify_certificate(certificate_id="POA-NONEXISTENT")
     assert isinstance(result, dict)
     assert "valid" in result or "error" in result
 
 
 def test_check_provenance_no_input():
-    import server
+    from proofof_ai_mcp import server
     result = server.check_provenance()
     assert isinstance(result, dict)
     assert "error" in result
 
 
 def test_get_verification_stats():
-    import server
+    from proofof_ai_mcp import server
     result = server.get_verification_stats()
     assert isinstance(result, dict)
     assert "total_verifications" in result
