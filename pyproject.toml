@@ -16,13 +16,12 @@ classifiers = [
     "Operating System :: OS Independent",
     "Topic :: Software Development :: Libraries",
 ]
-dependencies = ["mcp>=1.0.0"]
+dependencies = ["mcp>=1.0.0,<2"]
 [project.urls]
 Homepage = "https://meok.ai"
 Repository = "https://github.com/CSOAI-ORG/proofof-ai-mcp"
 [tool.hatch.build.targets.wheel]
-packages = ["."]
-only-include = ["auth_middleware.py", "server.py"]
+packages = ["proofof_ai_mcp"]
 
 [project.scripts]
 proofof-ai-mcp = "proofof_ai_mcp.server:main"

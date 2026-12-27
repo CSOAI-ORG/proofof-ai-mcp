@@ -24,10 +24,10 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install "mcp<2" stripe httpx pytest pytest-asyncio && pip install -e . --no-deps && pip install -e . --no-deps
+          python -m pip install . stripe httpx pytest pytest-asyncio
 
       - name: Run tests
-        run: pytest tests/ -v --tb=short 2>/dev/null || echo "No tests found"
+        run: python -m pytest tests/ -v --tb=short
 
       - name: Lint with ruff
         run: pip install ruff && ruff check . --ignore E501 || true
